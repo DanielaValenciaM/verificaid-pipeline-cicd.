@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "verificaid-api"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["verificaid-api:8000"]
+        labels:
+          service: "verificaid-api"
+          environment: "development"
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
